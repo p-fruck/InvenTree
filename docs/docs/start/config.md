@@ -721,6 +721,16 @@ The following [plugin](../plugins/index.md) configuration options are available:
 {{ configsetting("INVENTREE_PLUGIN_DEV_SLUG") }} Specify plugin to run in [development mode](../plugins/creator.md#backend-configuration) |
 {{ configsetting("INVENTREE_PLUGIN_DEV_HOST") }} Specify host for development mode plugin |
 
+## Custom Roles
+
+Additional database tables can be added to the predefined roles, using the `INVENTREE_CUSTOM_ROLES` environment variable (JSON) or the `custom_roles` configuration key. The mapping is merged with the default role definitions whenever permissions are rebuilt, so it persists across updates.
+
+```yaml
+custom_roles:
+  admin:
+    - users_apitoken
+```
+
 ## Override Global Settings
 
 If required, [global settings values](../settings/global.md#override-global-settings) can be overridden by the system administrator.

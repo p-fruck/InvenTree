@@ -1,9 +1,13 @@
 """Ruleset definitions which control the InvenTree user permissions."""
 
+import logging
+
 from django.conf import settings
 from django.utils.translation import gettext_lazy as _
 
 from generic.enums import StringEnum
+
+logger = logging.getLogger('inventree')
 
 
 class RuleSetEnum(StringEnum):
@@ -188,6 +192,17 @@ def get_ruleset_models() -> dict:
 
     if settings.SITE_MULTI:
         ruleset_models['admin'].append('sites_site')
+
+    # Merge user-defined tables (INVENTREE_CUSTOM_ROLES) into the predefined roles
+    # e.g. {"admin": ["users_apitoken"]}
+    for role, tables in (getattr(settings, 'CUSTOM_ROLES', None) or {}).items():
+        if role not in ruleset_models:
+            logger.warning("Custom role '%s' is not a valid role - ignoring", role)
+            continue
+
+        ruleset_models[role] = list(ruleset_models[role]) + [
+            t for t in tables if t not in ruleset_models[role]
+        ]
 
     return ruleset_models
 

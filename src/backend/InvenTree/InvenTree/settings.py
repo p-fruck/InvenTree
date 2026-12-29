@@ -242,6 +242,11 @@ PLUGINS_ENABLED = get_boolean_setting(
     'INVENTREE_PLUGINS_ENABLED', 'plugins_enabled', False
 )
 
+# Additional database tables per role, e.g. {"admin": ["users_apitoken"]}
+CUSTOM_ROLES = get_setting(
+    'INVENTREE_CUSTOM_ROLES', 'custom_roles', typecast=dict, default_value={}
+)
+
 PLUGINS_MANDATORY = get_setting(
     'INVENTREE_PLUGINS_MANDATORY', 'plugins_mandatory', typecast=list, default_value=[]
 )
